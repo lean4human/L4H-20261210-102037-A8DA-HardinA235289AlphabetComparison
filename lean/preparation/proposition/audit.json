@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair n = k = 1 is included and has one window in a two-by-two array.",
+      "clause": "positive-indices",
+      "conclusion": "The same pair n,k is carried through the count at i and the baseline count at one.",
+      "definitions": "The OEIS OFFSET 1,1 makes n and k positive table indices. The geometric side lengths are n+1 and k+1.",
+      "dependencies": "Natural-number bounds express the offset directly, using the arithmetic imported by Mathlib.",
+      "hypotheses": "Both 1 ≤ n and 1 ≤ k must hold at every parameter in the comparison.",
+      "nonvacuity": "The first OEIS table entry is T(1,1) = 20, and the positive hypotheses admit these indices.",
+      "quantifiers": "The target universally binds n and k as natural numbers and guards each with its own positivity condition.",
+      "scope_and_credit": "Positivity follows from the OEIS table offset and applies to each literal rectangle in the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extreme values one and four give alphabet maxima three and six, respectively.",
+      "clause": "four-parameter-values",
+      "conclusion": "Each admitted i selects an array count that must equal the count at i = 1.",
+      "definitions": "The finite parameter set is encoded by an explicit four-way disjunction of equalities on i.",
+      "dependencies": "The parameter restriction uses natural-number literals and propositional disjunction.",
+      "hypotheses": "The positivity of n and k combines with membership of i in the four given cases.",
+      "nonvacuity": "Each of the four parameter equalities holds for its corresponding natural numeral.",
+      "quantifiers": "For every positive index pair the comparison is required at each of four natural-number parameters.",
+      "scope_and_credit": "Hardin explicitly lists i = 1 through 4. The trailing parenthetical extension has its own source coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin (i + 3) includes zero and i + 2. At n = k = 1 there are exactly four independently indexed cells.",
+      "clause": "finite-array-domain",
+      "conclusion": "Nat.card counts all elements of the legal-array subtype, with the resulting cardinality cast to ℤ.",
+      "definitions": "The two coordinate types Fin (n + 1) and Fin (k + 1), and the entry type Fin (i + 3), give the stated shape and alphabet.",
+      "dependencies": "Mathlib supplies the finite index types and Nat.card for the literal counting definition.",
+      "hypotheses": "The target uses the count with positive n,k and each of the four stated parameters.",
+      "nonvacuity": "At n = k = 1, diagonal entries i + 1 and other entries zero satisfy the alphabet bound and stress condition.",
+      "quantifiers": "For each admissible n,k,i, the function domain ranges across every pair of row and column positions.",
+      "scope_and_credit": "The shape and alphabet come from the OEIS COMMENTS sentence. C_i denotes its parameterized count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last start reaches the final row and column through succ. The first start uses index zero.",
+      "clause": "indexed-contiguous-windows",
+      "conclusion": "The finite subtype counts indexed arrays that satisfy the local condition at every permitted start.",
+      "definitions": "For r : Fin n and c : Fin k, castSucc and succ select the current position and its successor on each axis.",
+      "dependencies": "Function extensionality gives pointwise equality. The Fin embeddings keep selected entries within bounds.",
+      "hypotheses": "The positive index bounds give at least two rows and columns, so the required windows fit in the array.",
+      "nonvacuity": "At the smallest positive pair the starts are Fin 1 on both axes, so the sole block is checked.",
+      "quantifiers": "Array equality is pointwise at every coordinate, and the block predicate quantifies over every adjacent start.",
+      "scope_and_credit": "The literal indexed rectangles and contiguous subblocks follow Hardin’s OEIS entry and its source archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admitted values give stresses four, six, eight and ten, with either sign of the difference allowed.",
+      "clause": "absolute-diagonal-stress",
+      "conclusion": "Int.natAbs of the signed difference enforces the prescribed natural value 2 + 2 * i.",
+      "definitions": "The first diagonal sums the top-left and bottom-right entries, and the second sums the other two corners.",
+      "dependencies": "The integer entry coercions make the subtraction signed, and Int.natAbs gives the absolute value.",
+      "hypotheses": "All four entries come from the array alphabet and their natural values are cast to ℤ before subtraction.",
+      "nonvacuity": "A single block with a = d = i + 1 and b = c = 0 realizes the prescribed stress within the alphabet.",
+      "quantifiers": "Each r : Fin n and c : Fin k imposes the same equation with right-hand side determined by the selected i.",
+      "scope_and_credit": "Hardin’s COMMENTS fixes the stress for every contiguous block. The displayed equation makes it explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four symbols from zero through three are included. The first table entry uses a two-by-two rectangle.",
+      "clause": "four-symbol-baseline",
+      "conclusion": "The specialization hardinA235289Count n k 1 is the cardinality denoted by T(n,k) in the source.",
+      "definitions": "With i = 1, the entry type is Fin 4 and the natural stress value is four.",
+      "dependencies": "The target’s count supplies the specialization. The upstream T uses the identical predicate at one.",
+      "hypotheses": "The baseline takes the same n and k as the parameterized count and uses the same adjacent windows.",
+      "nonvacuity": "The source table begins with twenty at the minimal index pair, giving a concrete nonzero baseline count.",
+      "quantifiers": "For every positive pair of indices, the baseline uses the single instance i = 1 of the same count.",
+      "scope_and_credit": "The OEIS entry heading supplies the baseline. Hardin is credited for that source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The i = 1 case gives the baseline self-equality. The other three values give the further comparisons.",
+      "clause": "comparison-equality",
+      "conclusion": "The target asserts the affirmative equality C_i(n,k) = T(n,k) for each admissible triple.",
+      "definitions": "Both sides use the same count of literal arrays, with i on the left and one on the right.",
+      "dependencies": "The frozen proposition uses its own count. The proof citation invokes the fixed TrureTuring declaration.",
+      "hypotheses": "The two index inequalities and the four permitted i values are the full hypotheses of the frozen proposition.",
+      "nonvacuity": "The pair n = k = 1 and i = 2 satisfies all three guards and compares distinct alphabets.",
+      "quantifiers": "The three universal binders precede both positive-index guards and the four-case parameter guard.",
+      "scope_and_credit": "Hardin records the empirical comparison. The cited TrureTuring declaration proves its complete four-value scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84c8b5c6f599a9ddce9e43c9cede3af3a24501222d40c0f0de49ac1a6f36226b",
+  "repository": "lean4human/L4H-20261210-102037-A8DA-HardinA235289AlphabetComparison",
+  "reviewer_operation": "site-review-wLoYEtFQq21B0NK6Po4ovBVR4r8vrxqtTN4I1fcQLnk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A235289 heading and OFFSET supply the baseline and positive indices. The empirical COMMENTS sentence supplies the indexed shape, alphabet, condition on every contiguous block, absolute diagonal stress, four parameter values and equality. All components are present in the frozen source and target. The parenthetical extension and FORMULA recurrences have their own source coordinates.",
+  "source_digest": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86",
+  "target_id": "proposition"
+}
