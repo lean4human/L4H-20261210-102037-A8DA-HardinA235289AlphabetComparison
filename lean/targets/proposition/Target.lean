@@ -1,0 +1,12 @@
+import Mathlib
+
+noncomputable def hardinA235289Count (n k i : ℕ) : ℤ :=
+  (Nat.card { a : Fin (n + 1) → Fin (k + 1) → Fin (i + 3) //
+    ∀ (r : Fin n) (c : Fin k),
+      Int.natAbs (((a r.castSucc c.castSucc).val : ℤ) + ((a r.succ c.succ).val : ℤ) -
+        (((a r.castSucc c.succ).val : ℤ) + ((a r.succ c.castSucc).val : ℤ))) = 2 + 2 * i } : ℤ)
+
+def wishpool_target_prop : Prop :=
+  ∀ (n k i : ℕ), 1 ≤ n → 1 ≤ k →
+    (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) →
+    hardinA235289Count n k i = hardinA235289Count n k 1
