@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $k$",
+      "id": "positive-indices",
+      "lean_fragment": "∀ (n k i : ℕ), 1 ≤ n → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $n$ and $k$ and each $i\\in\\{1,2,3,4\\}$",
+      "id": "four-parameter-values",
+      "lean_fragment": "∀ (n k i : ℕ), 1 ≤ n → 1 ≤ k →\n    (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $C_i(n,k)$ count the $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,i+2\\}$",
+      "id": "finite-array-domain",
+      "lean_fragment": "noncomputable def hardinA235289Count (n k i : ℕ) : ℤ :=\n  (Nat.card { a : Fin (n + 1) → Fin (k + 1) → Fin (i + 3) //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are indexed. Two arrays are equal exactly when their entries agree at every position. Each block uses adjacent rows and adjacent columns.",
+      "id": "indexed-contiguous-windows",
+      "lean_fragment": "  (Nat.card { a : Fin (n + 1) → Fin (k + 1) → Fin (i + 3) //\n    ∀ (r : Fin n) (c : Fin k),\n      Int.natAbs (((a r.castSucc c.castSucc).val : ℤ) + ((a r.succ c.succ).val : ℤ) -\n        (((a r.castSucc c.succ).val : ℤ) + ((a r.succ c.castSucc).val : ℤ))) = 2 + 2 * i } : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$,\n$$\n\\bigl|(a+d)-(b+c)\\bigr|=2+2i.\n$$",
+      "id": "absolute-diagonal-stress",
+      "lean_fragment": "    ∀ (r : Fin n) (c : Fin k),\n      Int.natAbs (((a r.castSucc c.castSucc).val : ℤ) + ((a r.succ c.succ).val : ℤ) -\n        (((a r.castSucc c.succ).val : ℤ) + ((a r.succ c.castSucc).val : ℤ))) = 2 + 2 * i } : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,k)=C_1(n,k)$, the count for the four symbols $0,1,2,3$ and absolute diagonal-sum difference $4$.",
+      "id": "four-symbol-baseline",
+      "lean_fragment": "noncomputable def hardinA235289Count (n k i : ℕ) : ℤ :=\n  (Nat.card { a : Fin (n + 1) → Fin (k + 1) → Fin (i + 3) //\n    ∀ (r : Fin n) (c : Fin k),\n      Int.natAbs (((a r.castSucc c.castSucc).val : ℤ) + ((a r.succ c.succ).val : ℤ) -\n        (((a r.castSucc c.succ).val : ℤ) + ((a r.succ c.castSucc).val : ℤ))) = 2 + 2 * i } : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin’s empirical conjecture in OEIS A235289 asserts that for all such $n,k,i$,\n$$\nC_i(n,k)=T(n,k).\n$$",
+      "id": "comparison-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k i : ℕ), 1 ≤ n → 1 ≤ k →\n    (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) →\n    hardinA235289Count n k i = hardinA235289Count n k 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08865b2174a22c5c5dd505539ef6060a1cfb6394",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the four-value comparison as equality of finite cardinalities for all positive table indices. The baseline is the four-symbol instance of the same count.",
+      "credit": "R. H. Hardin recorded the empirical comparison in OEIS A235289. The fixed TrureTuring declaration HardinA235289Alphabet.result proves it for all four listed values.",
+      "motivation": "Hardin asks whether increasing the alphabet and prescribed absolute diagonal-sum difference together preserves the number of legal rectangles for every positive index pair.",
+      "statement": "For positive integers $n$ and $k$ and each $i\\in\\{1,2,3,4\\}$, let $C_i(n,k)$ count the $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,i+2\\}$ such that in every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$,\n$$\n\\bigl|(a+d)-(b+c)\\bigr|=2+2i.\n$$\nLet $T(n,k)=C_1(n,k)$, the count for the four symbols $0,1,2,3$ and absolute diagonal-sum difference $4$. Hardin’s empirical conjecture in OEIS A235289 asserts that for all such $n,k,i$,\n$$\nC_i(n,k)=T(n,k).\n$$",
+      "title": "Hardin’s alphabet comparison conjecture for constant-stress arrays (OEIS A235289)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标以有限集合的基数相等表述四个参数值的完整比较，适用于任意一对正下标，并将同一计数定义的四符号情形作为基准。",
+      "credit": "R. H. Hardin 在 OEIS A235289 记录该经验猜想。TrureTuring 的固定声明 HardinA235289Alphabet.result 证明了原文列举的全部四个参数值。",
+      "motivation": "Hardin 询问，在同时增大字母表和规定的对角线元素和之差的绝对值时，每种正下标矩形中合规数组的个数是否保持相同。",
+      "statement": "对正整数 $n,k$ 和每个 $i\\in\\{1,2,3,4\\}$，记 $C_i(n,k)$ 为满足下述条件的 $(n+1)\\times(k+1)$ 数组的个数。每个元素取自 $\\{0,1,\\ldots,i+2\\}$，且对每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$，都有\n$$\n\\bigl|(a+d)-(b+c)\\bigr|=2+2i.\n$$\n令 $T(n,k)=C_1(n,k)$，即元素取自 $0,1,2,3$、每个子块的两条对角线元素和之差的绝对值为 $4$ 时的计数。Hardin 在 OEIS A235289 中提出的经验猜想断言，对所有上述 $n,k,i$ 都有\n$$\nC_i(n,k)=T(n,k).\n$$",
+      "title": "Hardin 的恒应力数组字母表比较猜想（OEIS A235289）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102037-A8DA-HardinA235289AlphabetComparison",
+  "review_scope": {
+    "boundary_cases": "The least permitted indices give a two-by-two array with one block. The first and last parameter values give stresses four and ten, respectively.",
+    "correspondence": {
+      "conclusion": "The integer-coerced legal-array count at i equals the four-symbol count at i = 1 for the same n and k.",
+      "correspondence": "The accepted English text matches the frozen mathematical sections verbatim. The accepted Chinese text states the same indexed counts, hypotheses and equality.",
+      "definitions": "Finite functions represent literal arrays, a subtype restricts every contiguous window by the absolute signed difference, and Nat.card gives the count.",
+      "hypotheses": "For every natural triple n,k,i, the target assumes 1 ≤ n, 1 ≤ k and precisely the disjunction of the four stated parameter values.",
+      "reviewer": "site-review-wLoYEtFQq21B0NK6Po4ovBVR4r8vrxqtTN4I1fcQLnk",
+      "scope": "The comparison covers the four explicitly listed values. The parenthetical extension and the FORMULA recurrences have separate source coordinates.",
+      "source_statement": "The heading defines T, OFFSET gives the two positive starts, and the empirical COMMENTS clause asserts equality at four explicitly listed values of i."
+    },
+    "dependencies": "The target imports Mathlib and defines the count directly. The proof citation uses the fixed alphabet declaration and the upstream definition of the OEIS baseline.",
+    "domains": "The two positive table indices and parameter are natural numbers. The axes and alphabet are finite ordinal types. The cardinality is cast to ℤ.",
+    "nonvacuity": "At n = k = 1, place i + 1 on the main diagonal and zero on the other diagonal to get an admissible block for each permitted parameter.",
+    "preparer": "site-publication-08865b2174a22c5c5dd505539ef6060a1cfb6394",
+    "reviewer": "site-review-wLoYEtFQq21B0NK6Po4ovBVR4r8vrxqtTN4I1fcQLnk",
+    "source_sha256": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86",
+    "target_digest": "23b9fcffb0b0280fa202dced41b22eb39c837d99cfcd1f7bad73093745cffd12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235289, revision 7 (18 June 2022), COMMENTS, paragraph beginning “Empirical: T(n,k) is the number” and ending “for i=1..4(..?).” The entry heading gives the four-symbol count and OFFSET is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the empirical comparison in OEIS A235289. The cited TrureTuring theorem proves the equality for every positive pair of indices and all four listed parameter values.",
+    "revision": "08865b2174a22c5c5dd505539ef6060a1cfb6394",
+    "sha256": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86"
+  },
+  "source_digest": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86",
+  "sources": {
+    "README.md": {
+      "sha256": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def hardinA235289Count (n k i : ℕ) : ℤ :=\n  (Nat.card { a : Fin (n + 1) → Fin (k + 1) → Fin (i + 3) //\n    ∀ (r : Fin n) (c : Fin k),\n      Int.natAbs (((a r.castSucc c.castSucc).val : ℤ) + ((a r.succ c.succ).val : ℤ) -\n        (((a r.castSucc c.succ).val : ℤ) + ((a r.succ c.castSucc).val : ℤ))) = 2 + 2 * i } : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k i : ℕ), 1 ≤ n → 1 ≤ k →\n    (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) →\n    hardinA235289Count n k i = hardinA235289Count n k 1\n",
+    "state": "preparing",
+    "target_digest": "23b9fcffb0b0280fa202dced41b22eb39c837d99cfcd1f7bad73093745cffd12"
+  },
+  "target_id": "proposition"
+}

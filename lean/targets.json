@@ -24,6 +24,30 @@
           "value": "这个猜想断言，允许的符号数依次取四种大小，同时要求的对角线元素和之差的绝对值从 4 提高到 10，满足条件的数组个数始终相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The least permitted indices give a two-by-two array with one block. The first and last parameter values give stresses four and ten, respectively.",
+        "correspondence": {
+          "conclusion": "The integer-coerced legal-array count at i equals the four-symbol count at i = 1 for the same n and k.",
+          "correspondence": "The accepted English text matches the frozen mathematical sections verbatim. The accepted Chinese text states the same indexed counts, hypotheses and equality.",
+          "definitions": "Finite functions represent literal arrays, a subtype restricts every contiguous window by the absolute signed difference, and Nat.card gives the count.",
+          "hypotheses": "For every natural triple n,k,i, the target assumes 1 ≤ n, 1 ≤ k and precisely the disjunction of the four stated parameter values.",
+          "reviewer": "site-review-wLoYEtFQq21B0NK6Po4ovBVR4r8vrxqtTN4I1fcQLnk",
+          "scope": "The comparison covers the four explicitly listed values. The parenthetical extension and the FORMULA recurrences have separate source coordinates.",
+          "source_statement": "The heading defines T, OFFSET gives the two positive starts, and the empirical COMMENTS clause asserts equality at four explicitly listed values of i."
+        },
+        "dependencies": "The target imports Mathlib and defines the count directly. The proof citation uses the fixed alphabet declaration and the upstream definition of the OEIS baseline.",
+        "domains": "The two positive table indices and parameter are natural numbers. The axes and alphabet are finite ordinal types. The cardinality is cast to ℤ.",
+        "evidence": {
+          "audit_sha256": "b994616d6153538be7ba6d21f012e966b183e67a0aa768f6428268a98eb7fcf7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84c8b5c6f599a9ddce9e43c9cede3af3a24501222d40c0f0de49ac1a6f36226b"
+        },
+        "nonvacuity": "At n = k = 1, place i + 1 on the main diagonal and zero on the other diagonal to get an admissible block for each permitted parameter.",
+        "preparer": "site-publication-08865b2174a22c5c5dd505539ef6060a1cfb6394",
+        "reviewer": "site-review-wLoYEtFQq21B0NK6Po4ovBVR4r8vrxqtTN4I1fcQLnk",
+        "source_sha256": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86",
+        "target_digest": "23b9fcffb0b0280fa202dced41b22eb39c837d99cfcd1f7bad73093745cffd12"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "08865b2174a22c5c5dd505539ef6060a1cfb6394",
         "sha256": "783edbc85253902c760725f8a7426e912436251e28322898c2131fc372309d86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23b9fcffb0b0280fa202dced41b22eb39c837d99cfcd1f7bad73093745cffd12"
     }
   }
